@@ -1,0 +1,440 @@
+/* Cold Storage HMI — Industrial touch-panel styling */
+
+:root {
+  --hmi-bg: #0d1117;
+  --hmi-panel: #161b22;
+  --hmi-panel-border: #30363d;
+  --hmi-text: #e6edf3;
+  --hmi-text-muted: #8b949e;
+  --hmi-cold: #58a6ff;
+  --hmi-cold-dim: #1f3a5f;
+  --hmi-ok: #3fb950;
+  --hmi-warn: #d29922;
+  --hmi-danger: #f85149;
+  --hmi-danger-dim: #3d1f1f;
+  --hmi-btn: #21262d;
+  --hmi-btn-hover: #30363d;
+  --hmi-btn-active: #484f58;
+  --hmi-font: "IBM Plex Sans", system-ui, sans-serif;
+  --hmi-mono: "IBM Plex Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--hmi-font);
+  background: var(--hmi-bg);
+  color: var(--hmi-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hmi-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(48, 54, 61, 0.15) 39px,
+      rgba(48, 54, 61, 0.15) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(48, 54, 61, 0.15) 39px,
+      rgba(48, 54, 61, 0.15) 40px
+    ),
+    var(--hmi-bg);
+}
+
+.hmi-screen__frame {
+  width: 100%;
+  max-width: 520px;
+}
+
+.hmi-screen__reset-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: var(--hmi-danger-dim);
+  border: 1px solid var(--hmi-danger);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #ffa198;
+}
+
+/* Thermostat panel */
+
+.thermostat {
+  background: var(--hmi-panel);
+  border: 2px solid var(--hmi-panel-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.thermostat--shutdown {
+  border-color: var(--hmi-danger);
+  opacity: 0.85;
+}
+
+.thermostat__header {
+  margin-bottom: 24px;
+}
+
+.thermostat__label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--hmi-cold);
+  text-transform: uppercase;
+}
+
+.thermostat__title {
+  margin: 4px 0 16px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.thermostat__status-row {
+  display: flex;
+  gap: 12px;
+}
+
+.status-badge {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--hmi-panel-border);
+  background: var(--hmi-btn);
+}
+
+.status-badge--ok {
+  border-color: rgba(63, 185, 80, 0.4);
+  background: rgba(63, 185, 80, 0.08);
+}
+
+.status-badge--warn {
+  border-color: rgba(210, 153, 34, 0.4);
+  background: rgba(210, 153, 34, 0.08);
+}
+
+.status-badge--danger {
+  border-color: rgba(248, 81, 73, 0.5);
+  background: rgba(248, 81, 73, 0.1);
+}
+
+.status-badge__label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hmi-text-muted);
+}
+
+.status-badge__value {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--hmi-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.status-badge--ok .status-badge__value { color: var(--hmi-ok); }
+.status-badge--warn .status-badge__value { color: var(--hmi-warn); }
+.status-badge--danger .status-badge__value { color: var(--hmi-danger); }
+
+/* Temperature display */
+
+.thermostat__display {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: var(--hmi-cold-dim);
+  border: 1px solid rgba(88, 166, 255, 0.25);
+  border-radius: 10px;
+}
+
+.thermostat__reading {
+  text-align: center;
+}
+
+.thermostat__reading-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--hmi-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.thermostat__reading-value {
+  display: block;
+  margin: 8px 0 4px;
+  font-family: var(--hmi-mono);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.thermostat__reading-value--actual {
+  color: var(--hmi-cold);
+}
+
+.thermostat__reading-value--setpoint {
+  color: #79c0ff;
+}
+
+.thermostat__tag {
+  font-family: var(--hmi-mono);
+  font-size: 0.6rem;
+  color: var(--hmi-text-muted);
+  opacity: 0.7;
+}
+
+.thermostat__divider {
+  width: 1px;
+  height: 64px;
+  background: rgba(88, 166, 255, 0.3);
+}
+
+.thermostat__alarm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: rgba(248, 81, 73, 0.12);
+  border: 1px solid var(--hmi-danger);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hmi-danger);
+}
+
+/* Controls */
+
+.thermostat__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.thermostat__temp-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hmi-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 14px 20px;
+  font-family: var(--hmi-font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--hmi-text);
+  background: var(--hmi-btn);
+  border: 2px solid var(--hmi-panel-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, transform 0.08s;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.hmi-btn:hover:not(:disabled) {
+  background: var(--hmi-btn-hover);
+  border-color: var(--hmi-cold);
+}
+
+.hmi-btn:active:not(:disabled) {
+  background: var(--hmi-btn-active);
+  transform: scale(0.98);
+}
+
+.hmi-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hmi-btn__icon {
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.hmi-btn__icon--stop::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.hmi-btn__text {
+  font-size: 0.9rem;
+}
+
+.hmi-btn__tag {
+  font-family: var(--hmi-mono);
+  font-size: 0.55rem;
+  color: var(--hmi-text-muted);
+  opacity: 0.6;
+}
+
+.hmi-btn--temp {
+  min-height: 88px;
+}
+
+.hmi-btn--temp .hmi-btn__icon {
+  color: var(--hmi-cold);
+}
+
+.hmi-btn--toggle {
+  flex-direction: row;
+  gap: 12px;
+  min-height: 56px;
+  justify-content: flex-start;
+  padding-left: 20px;
+}
+
+.hmi-btn__indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--hmi-panel-border);
+  border: 2px solid var(--hmi-text-muted);
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.hmi-btn--toggle-on .hmi-btn__indicator {
+  background: var(--hmi-ok);
+  border-color: var(--hmi-ok);
+  box-shadow: 0 0 8px rgba(63, 185, 80, 0.5);
+}
+
+.hmi-btn--toggle-on {
+  border-color: rgba(63, 185, 80, 0.4);
+  background: rgba(63, 185, 80, 0.06);
+}
+
+.hmi-btn--shutdown {
+  min-height: 64px;
+  background: rgba(248, 81, 73, 0.1);
+  border-color: var(--hmi-danger);
+  color: #ffa198;
+}
+
+.hmi-btn--shutdown:hover:not(:disabled) {
+  background: rgba(248, 81, 73, 0.2);
+  border-color: #ff7b72;
+}
+
+.hmi-btn--secondary {
+  flex-direction: row;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+}
+
+.thermostat__footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hmi-panel-border);
+  font-size: 0.7rem;
+  color: var(--hmi-text-muted);
+}
+
+/* Shutdown confirmation modal */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 100;
+}
+
+.modal {
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+  background: var(--hmi-panel);
+  border: 2px solid var(--hmi-danger);
+  border-radius: 10px;
+}
+
+.modal__title {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--hmi-danger);
+}
+
+.modal__body {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--hmi-text-muted);
+}
+
+.modal__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.modal__actions .hmi-btn {
+  min-height: 48px;
+  flex: 1;
+}
+
+@media (max-width: 480px) {
+  .thermostat__display {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .thermostat__divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .thermostat__reading-value {
+    font-size: 2rem;
+  }
+
+  .hmi-screen__reset-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
